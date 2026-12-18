@@ -162,3 +162,7 @@ CORS_ALLOWED_ORIGINS = [
     ).split(',')
     if origin.strip()
 ]
+
+REST_FRAMEWORK = {
+    'EXCEPTION_HANDLER': 'utils.excepciones.manejador_excepciones',
+}
