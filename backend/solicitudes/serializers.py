@@ -14,8 +14,8 @@ class SolicitudEntradaSerializer(serializers.Serializer):
     
     nombre_solicitante = serializers.CharField(max_length=60)
     descripcion_solicitud = serializers.CharField()
-    fecha_solicitud = serializers.DateTimeField(required=False)
-    estado = serializers.ChoiceField(required=False,choices=Solicitud.Estado.choices)
+    fecha_solicitud = serializers.DateTimeField(default=timezone.now)
+    estado = serializers.ChoiceField(default=Solicitud.Estado.PENDIENTE,choices=Solicitud.Estado.choices)
     categoria = serializers.ChoiceField(choices=Solicitud.Categoria.choices)
     
     def validate_fecha_solicitud(self,value):
