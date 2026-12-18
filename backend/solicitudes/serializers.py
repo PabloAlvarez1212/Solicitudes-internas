@@ -24,3 +24,7 @@ class SolicitudEntradaSerializer(serializers.Serializer):
             raise serializers.ValidationError("La fecha de la solicitud no puede ser futura")
         
         return value
+    
+class CambiarEstadoSolicitudSerializer(serializers.Serializer):
+    
+    estado = serializers.ChoiceField(choices=Solicitud.Estado.choices)

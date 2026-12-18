@@ -1,4 +1,5 @@
 from solicitudes.models import Solicitud
+from rest_framework.exceptions import NotFound
 
 def crear_solicitud_services(data:dict):
     
@@ -26,3 +27,28 @@ def listar_solicitudes_services(nombre = None, estado = None, categoria = None):
         solicitudes = solicitudes.filter(categoria=categoria)
         
     return solicitudes
+
+def obtener_solicitud_services(id_solicitud:int):
+    
+    solicitud = Solicitud.objects.filter(id=id_solicitud).first()
+    
+    if not solicitud:
+        raise NotFound("La solicitud no existe")
+    
+    return solicitud
+
+def eliminar_solicitud_services(id_solicitud:int):
+    
+    solicitud = obtener_solicitud_services(id_solicitud)
+    
+    solicitud.delete()
+
+def cambiar_estado_solicitud_services(id_solicitud:int,estado):
+    
+    solicitud = obtener_solicitud_services(id_solicitud)
+    
+    solicitud.estado = estado
+    
+    solicitud.save(update_fields=["estado"])
+    
+    return solicitud
