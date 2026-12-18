@@ -1,5 +1,5 @@
 from rest_framework.views import APIView
-from solicitudes.services import crear_solicitud_services,listar_solicitudes_services,obtener_solicitud_services,cambiar_estado_solicitud_services,eliminar_solicitud_services
+from solicitudes.services import crear_solicitud_services,listar_solicitudes_services,obtener_solicitud_services,cambiar_estado_solicitud_services,eliminar_solicitud_services,actualizar_solicitud_services
 from solicitudes.serializers import SolicitudEntradaSerializer,SolicitudSalidaSerializer,CambiarEstadoSolicitudSerializer
 from utils.respuestas_estandar import respuesta_error,respuesta_ok
 from rest_framework import status
@@ -46,6 +46,19 @@ class SolicitudDetailView(APIView):
         eliminar_solicitud_services(id_solicitud)
         
         return respuesta_ok(mensaje="Solicitud eliminada correctamente")
+    
+    def patch(self, request, id_solicitud):
+
+        serializer_entrada = SolicitudEntradaSerializer(data=request.data, partial=True)
+
+        if not serializer_entrada.is_valid():
+            return respuesta_error(errores=serializer_entrada.errors)
+
+        solicitud = actualizar_solicitud_services(id_solicitud, serializer_entrada.validated_data)
+
+        serializer_salida = SolicitudSalidaSerializer(solicitud)
+
+        return respuesta_ok(mensaje="Solicitud actualizada correctamente", data=serializer_salida.data)
     
 class CambiarEstadoSolicitudView(APIView):
     

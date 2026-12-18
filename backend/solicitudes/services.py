@@ -43,12 +43,23 @@ def eliminar_solicitud_services(id_solicitud:int):
     
     solicitud.delete()
 
-def cambiar_estado_solicitud_services(id_solicitud:int,estado):
+def cambiar_estado_solicitud_services(id_solicitud:int,estado:str):
     
     solicitud = obtener_solicitud_services(id_solicitud)
     
     solicitud.estado = estado
     
     solicitud.save(update_fields=["estado"])
+    
+    return solicitud
+
+def actualizar_solicitud_services(id_solicitud:int,data:dict):
+    
+    solicitud = obtener_solicitud_services(id_solicitud)
+    
+    for campo,valor in data.items():
+        setattr(solicitud,campo,valor)
+    
+    solicitud.save()
     
     return solicitud
