@@ -1,0 +1,65 @@
+.container{
+    border: #D5DCDA solid 1px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.container .table{
+    width: 100%
+}
+
+.container .table tbody .categorias{
+    border: 1px solid #C7D0CD;
+    border-radius: 10px;
+}
+
+.container .table thead{
+    background-color: #F7F9F8;
+}
+
+.container .table thead tr th{
+    padding: 10px;
+}
+.container .table tbody{
+    background-color: white;
+}
+
+.container .table tbody td{
+    text-align: center;
+    padding: 20px;
+}
+
+.container .table tbody td .categoria{
+    border: 1.6px solid #C7D0CD;
+    border-radius: 20px;
+    padding: 3px 15px;
+}
+
+.container .table tbody td .estado{
+    padding: 6px 18px;
+    border-radius: 20px;
+}
+
+.PENDIENTE{
+    background-color: #FCEFD6;
+}
+
+.EN_PROCESO{
+    background-color: #E2EDFA;
+}
+
+.FINALIZADA{
+    background-color: #DDF1E6;
+}
+
+.container .table .acciones{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.container .table .acciones svg:hover{
+    cursor: pointer;
+    opacity: 70%;
+}

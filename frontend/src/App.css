@@ -1,0 +1,12 @@
+.containerMain{
+  width: 90%;
+  margin: 0 auto;
+}
+
+.containerMain .descripcion{
+  padding-top: 20px;
+}
+
+.containerMain .descripcion p{
+  font-size: 20px;
+}
