@@ -2,6 +2,7 @@
     border: #D5DCDA solid 1px;
     border-radius: 12px;
     overflow-x: auto;
+    margin-top: 50px;
 }
 
 .container .table{
@@ -19,6 +20,7 @@
 
 .container .table thead tr th{
     padding: 10px;
+    font-size: 15px;
 }
 .container .table tbody{
     background-color: white;
@@ -27,6 +29,7 @@
 .container .table tbody td{
     text-align: center;
     padding: 20px;
+    font-size: 14.5px;
 }
 
 .container .table tbody td .categoria{
@@ -62,4 +65,19 @@
 .container .table .acciones svg:hover{
     cursor: pointer;
     opacity: 70%;
+}
+.icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.icono:hover {
+    background-color: #EDF1F0;
 }
