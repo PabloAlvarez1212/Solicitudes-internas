@@ -1,7 +1,13 @@
+"""
+Archivo encargado de validar los datos de entrada y salida
+"""
+
 from rest_framework import serializers
 from django.utils import timezone
 from solicitudes.models import Solicitud
 
+#Helper para reescribir los mensajes de validación.
+#Se reutiliza en cada campo
 def mensajes_error(campo):
     return {
         "required": f"El campo {campo} es obligatorio.",
@@ -12,7 +18,7 @@ def mensajes_error(campo):
         "invalid": f"El campo {campo} no tiene un formato válido.",
     }
 
-
+#Serializer para definir que datos salen para el cliente.
 class SolicitudSalidaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Solicitud
@@ -20,7 +26,8 @@ class SolicitudSalidaSerializer(serializers.ModelSerializer):
             'id', 'nombre_solicitante', 'descripcion_solicitud',
             'categoria', 'fecha_solicitud', 'estado',
         ]
-        
+
+#Serializer para validar los datos de entrada.        
 class SolicitudEntradaSerializer(serializers.Serializer):
     
     nombre_solicitante = serializers.CharField(
@@ -50,7 +57,8 @@ class SolicitudEntradaSerializer(serializers.Serializer):
             raise serializers.ValidationError("La fecha de la solicitud no puede ser futura.")
         
         return value
-    
+
+#Serializer para validar los datos de entrada al cambiar el estado de la solicitud    
 class CambiarEstadoSolicitudSerializer(serializers.Serializer):
     
     estado = serializers.ChoiceField(

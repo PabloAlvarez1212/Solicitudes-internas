@@ -1,13 +1,30 @@
 .containerMain{
-  width: 90%;
-  margin: 0 auto;
-  margin-bottom: 20px;
+  padding: 0 40px 40px;
 }
 
 .containerMain .descripcion{
-  padding-top: 20px;
+  padding-top: 28px;
+}
+
+.containerMain .descripcion h1{
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
 }
 
 .containerMain .descripcion p{
-  font-size: 20px;
+  margin: 8px 0 0;
+  font-size: 1rem;
+  color: #4F5F6B;
+  max-width: 60ch;
+}
+
+@media (max-width: 768px) {
+  .containerMain{
+    padding: 0 20px 32px;
+  }
+
+  .containerMain .descripcion h1{
+    font-size: 1.6rem;
+  }
 }

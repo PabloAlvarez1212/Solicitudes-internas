@@ -1,3 +1,7 @@
+"""
+La vista es la encargada de recibir las peticiones y responder
+"""
+
 from rest_framework.views import APIView
 from solicitudes.services import crear_solicitud_services,listar_solicitudes_services,obtener_solicitud_services,cambiar_estado_solicitud_services,eliminar_solicitud_services,actualizar_solicitud_services
 from solicitudes.serializers import SolicitudEntradaSerializer,SolicitudSalidaSerializer,CambiarEstadoSolicitudSerializer

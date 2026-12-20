@@ -1,3 +1,7 @@
+"""
+Lógica de negocio y consulta a la base de datos
+"""
+
 from solicitudes.models import Solicitud
 from rest_framework.exceptions import NotFound
 

@@ -1,38 +1,47 @@
 .containerMain{
-    margin-top: 30px;
+    margin-top: 28px;
 }
 
+/* Pestañas de estado: si no caben en celular se desplazan de lado */
 .containerMain .headerFilters ul{
     display: flex;
     align-items: center;
     margin: 0;
     padding: 0;
     list-style: none;
-    gap: 20px;
+    gap: 8px;
     border-bottom: 1px solid #D5DCDA;
+    overflow-x: auto;
 }
 
 .containerMain .headerFilters ul li button{
     background-color: transparent;
-    color: black;
+    color: #4F5F6B;
     border-bottom: 3px solid transparent;
     border-radius: 0;
-    font-size: 17px;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .containerMain .headerFilters button:hover {
-    border-bottom-color: var(--color-azul-marino)
+    color: var(--color-text);
+    opacity: 1;
 }
 
 .containerMain .headerFilters .activo{
-    border-bottom-color: var(--color-azul-marino)
+    border-bottom-color: var(--color-azul-marino);
+    color: var(--color-text);
+    font-weight: 600;
 }
 
 .containerMain .busqueda{
-    margin-top: 40px;
+    margin-top: 20px;
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 12px;
 }
 
 .containerMain .campoBusqueda{
@@ -41,29 +50,54 @@
 }
 
 .containerMain .busqueda .campoBusqueda input{
-    padding: 10px 12px;
-    padding-left: 40px;
+    height: 44px;
     border: 1px solid #7F8F9A;
     border-radius: 8px;
     background-color: white;
     font-size: 0.95rem;
+}
+
+.containerMain .busqueda .campoBusqueda input{
     width: 100%;
-    height: 44px;
+    padding: 0 12px 0 40px;
 }
 
 .containerMain .busqueda .select{
-    border: 1px solid #7F8F9A;
-    border-radius: 8px;
-    background-color: white;
-    font-size: 0.95rem;
-    padding: 10px 12px;
+    min-width: 240px;
+}
+
+.containerMain .busqueda .campoBusqueda input:focus{
+    outline: none;
+    border-color: var(--color-azul-marino);
+    box-shadow: 0 0 0 3px rgba(0, 85, 179, 0.25);
 }
 
 .containerMain .busqueda .iconSearch{
     position: absolute;
-    position: absolute;
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
+    color: #4F5F6B;
     pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .containerMain .busqueda{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .containerMain .campoBusqueda{
+        width: 100%;
+    }
+
+    .containerMain .busqueda .select{
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* 16px evita que el celular haga zoom automático al tocar el campo */
+    .containerMain .busqueda .campoBusqueda input{
+        font-size: 1rem;
+    }
 }
