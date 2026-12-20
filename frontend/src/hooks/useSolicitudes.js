@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listarSolicitudesServices } from "../services/api";
+import { guardarSolicitudServices, listarSolicitudesServices, eliminarSolicitudServices, actualizarSolicitudServices } from "../services/api";
 
 export default function useSolicitudes(){
 
@@ -15,9 +15,24 @@ export default function useSolicitudes(){
         }
     }
 
+    const guardarSolicitud = async (data) => {
+        await guardarSolicitudServices(data)
+        await cargarSolicitudes()
+    }
+
+    const actualizarSolicitud = async (id_solicitud, data) => {
+        await actualizarSolicitudServices(id_solicitud, data)
+        await cargarSolicitudes()
+    }
+
+    const eliminarSolicitud = async (id_solicitud) => {
+        await eliminarSolicitudServices(id_solicitud)
+        await cargarSolicitudes()
+    }
+
     useEffect(()=>{
         cargarSolicitudes()
     },[])
     
-    return {solicitudes}
+    return { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud }
 }
