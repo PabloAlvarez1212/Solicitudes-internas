@@ -81,3 +81,17 @@
 .icono:hover {
     background-color: #EDF1F0;
 }
+
+.container:has(.vacio) {
+    border: none;
+    background: transparent;
+}
+
+.vacio {
+    margin: 0;
+    padding: 48px 16px;
+    text-align: center;
+    color: #4F5F6B;
+    border: none;
+    font-size: 20px;
+}
