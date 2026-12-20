@@ -49,7 +49,6 @@
     position: relative;
 }
 
-/* Buscador con la misma altura, borde y radio que los demás campos */
 .containerMain .busqueda .campoBusqueda input{
     height: 44px;
     border: 1px solid #7F8F9A;
@@ -63,7 +62,6 @@
     padding: 0 12px 0 40px;
 }
 
-/* El estilo del select viene del componente Select; aquí solo su ancho */
 .containerMain .busqueda .select{
     min-width: 240px;
 }

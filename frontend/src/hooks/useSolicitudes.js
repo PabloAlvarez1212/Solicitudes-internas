@@ -32,7 +32,7 @@ export default function useSolicitudes(filtros){
 
     useEffect(()=>{
         cargarSolicitudes()
-    },[filtros.nombre, filtros.estado, filtros.categoria])
+    },[filtros.nombre, filtros.estado, filtros.categoria]) //carga la lista de solicitudes cada que cambia un filtro
     
     return { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud }
 }

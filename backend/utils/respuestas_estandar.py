@@ -1,3 +1,5 @@
+#Respuestas estándar de éxito o de error
+
 from rest_framework.views import Response
 from rest_framework import status
 

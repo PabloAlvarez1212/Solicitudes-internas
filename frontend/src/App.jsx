@@ -36,6 +36,7 @@ function App() {
     setSolicitudEditando(null)
   }
 
+  //En esta funcion se define si se guarda o se edita la solicitud
   const handleGuardar = async (data) => {
     if (solicitudEditando) {
       await actualizarSolicitud(solicitudEditando.id, data)

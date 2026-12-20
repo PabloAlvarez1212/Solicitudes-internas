@@ -41,7 +41,6 @@
     resize: vertical;
 }
 
-/* Mismo foco que los componentes Input y Select: borde azul y halo suave */
 .form .input .descripcion:focus,
 .form .input .descripcion:focus-visible {
     outline: none;
@@ -49,7 +48,6 @@
     box-shadow: 0 0 0 3px rgba(0, 85, 179, 0.25);
 }
 
-/* Categoría y estado en dos columnas del mismo ancho */
 .form .container2 {
     display: flex;
     gap: 16px;

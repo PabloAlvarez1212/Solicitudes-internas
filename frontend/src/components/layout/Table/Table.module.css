@@ -55,7 +55,6 @@
     white-space: nowrap;
 }
 
-/* Fondo claro y texto oscuro del mismo tono para cada estado */
 .PENDIENTE{
     background-color: #FCEFD6;
     color: #8A4B00;

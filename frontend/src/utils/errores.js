@@ -1,3 +1,5 @@
+//Función para obtener errores por parte del servidor según el cuerpo de la respuesta.
+
 export function obtenerError(error) {
     // Sin respuesta: el servidor está apagado, no hay red o CORS bloqueó la petición
     if (!error?.response) {
