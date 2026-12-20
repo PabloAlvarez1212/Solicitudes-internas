@@ -1,0 +1,73 @@
+/* Etiqueta, campo y error apilados */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 0.9rem;
+}
+
+.input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #7F8F9A;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 0.95rem;
+    transition: border-color 0.15s;
+}
+
+.input::placeholder {
+    color: #6B7882;
+}
+
+.input:hover {
+    border-color: #4F5F6B;
+}
+
+/* Foco: borde azul y un halo suave pegado al campo, en vez del contorno
+   separado de index.css, que en campos de ancho completo queda recortado */
+.input:focus,
+.input:focus-visible {
+    outline: none;
+    border-color: var(--color-azul-marino);
+    box-shadow: 0 0 0 3px rgba(0, 85, 179, 0.25);
+}
+
+/* Estado de error: borde más grueso además del color, para no depender solo del rojo */
+.invalido,
+.invalido:hover,
+.invalido:focus {
+    border: 2px solid #B3261E;
+}
+
+.input:disabled {
+    background-color: #F2F4F3;
+    color: #6B7882;
+    cursor: not-allowed;
+}
+
+.error {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    color: #B3261E;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.error svg {
+    flex: none;
+    margin-top: 1px;
+}
+
+@media (max-width: 768px) {
+    /* 16px evita que el celular haga zoom automático al tocar el campo */
+    .input {
+        font-size: 1rem;
+    }
+}

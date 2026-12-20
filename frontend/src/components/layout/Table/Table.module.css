@@ -1,0 +1,97 @@
+.container{
+    border: #D5DCDA solid 1px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-top: 50px;
+}
+
+.container .table{
+    width: 100%
+}
+
+.container .table tbody .categorias{
+    border: 1px solid #C7D0CD;
+    border-radius: 10px;
+}
+
+.container .table thead{
+    background-color: #F7F9F8;
+}
+
+.container .table thead tr th{
+    padding: 10px;
+    font-size: 15px;
+}
+.container .table tbody{
+    background-color: white;
+}
+
+.container .table tbody td{
+    text-align: center;
+    padding: 20px;
+    font-size: 14.5px;
+}
+
+.container .table tbody td .categoria{
+    border: 1.6px solid #C7D0CD;
+    border-radius: 20px;
+    padding: 3px 15px;
+}
+
+.container .table tbody td .estado{
+    padding: 6px 18px;
+    border-radius: 20px;
+}
+
+.PENDIENTE{
+    background-color: #FCEFD6;
+}
+
+.EN_PROCESO{
+    background-color: #E2EDFA;
+}
+
+.FINALIZADA{
+    background-color: #DDF1E6;
+}
+
+.container .table .acciones{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.container .table .acciones svg:hover{
+    cursor: pointer;
+    opacity: 70%;
+}
+.icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.icono:hover {
+    background-color: #EDF1F0;
+}
+
+.container:has(.vacio) {
+    border: none;
+    background: transparent;
+}
+
+.vacio {
+    margin: 0;
+    padding: 48px 16px;
+    text-align: center;
+    color: #4F5F6B;
+    border: none;
+    font-size: 20px;
+}

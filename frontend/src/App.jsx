@@ -1,120 +1,87 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import Header from './components/layout/Header/Header'
+import Table from './components/layout/Table/Table'
+import useSolicitudes from './hooks/useSolicitudes'
+import { Modal } from './components/ui/Modal/Modal'
+import { useState } from 'react'
+import Form from './components/layout/Form/Form'
+import Swal from 'sweetalert2'
+import { obtenerError } from './utils/errores'
+import Filters from './components/layout/Filters/Filters'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [filtros, setFiltros] = useState({
+    nombre: "",
+    estado: "",
+    categoria: "",
+  })
+
+  const { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud } = useSolicitudes(filtros)
+  const [modalAbierto, setModalAbierto] = useState(false)
+  const [solicitudEditando, setSolicitudEditando] = useState(null)   // null = creando
+
+  const abrirCrear = () => {
+    setSolicitudEditando(null)
+    setModalAbierto(true)
+  }
+
+  const abrirEditar = (solicitud) => {
+    setSolicitudEditando(solicitud)
+    setModalAbierto(true)
+  }
+
+  const cerrarModal = () => {
+    setModalAbierto(false)
+    setSolicitudEditando(null)
+  }
+
+  const handleGuardar = async (data) => {
+    if (solicitudEditando) {
+      await actualizarSolicitud(solicitudEditando.id, data)
+    } else {
+      await guardarSolicitud(data)
+    }
+  }
+
+  // Pide confirmación, elimina y avisa el resultado
+  const handleEliminar = async (solicitud) => {
+    const { isConfirmed } = await Swal.fire({
+      icon: "warning",
+      title: "¿Eliminar esta solicitud?",
+      text: `Vas a eliminar la solicitud de ${solicitud.nombre_solicitante}. Esta acción no se puede deshacer.`,
+      showCancelButton: true,
+      confirmButtonText: "Eliminar",
+      cancelButtonText: "Cancelar",
+      reverseButtons: true,
+      focusCancel: true,
+    })
+    if (!isConfirmed) return
+
+    try {
+      await eliminarSolicitud(solicitud.id)
+      Swal.fire({ icon: "success", title: "Solicitud eliminada", timer: 1800, showConfirmButton: false })
+    } catch (error) {
+      Swal.fire({ icon: "error", title: "No se pudo eliminar", text: obtenerError(error) })
+    }
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <Header abrirModal={abrirCrear} />
+      <div className="containerMain">
+        <div className="descripcion">
+          <h1>Solicitudes</h1>
+          <p>Gestiona las solicitudes que llegan por mensajes y correos, y sigue el estado de cada solicitud.</p>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <Filters filtros={filtros} setFiltros={setFiltros} />
+        <Table solicitudes={solicitudes} editarSolicitud={abrirEditar} eliminarSolicitud={handleEliminar} />
+        {modalAbierto && (
+          <Modal cerrarModal={cerrarModal} title={solicitudEditando ? "Editar solicitud" : "Nueva solicitud"}>
+            <Form cerrarModal={cerrarModal} guardarSolicitud={handleGuardar} solicitud_inicial={solicitudEditando} />
+          </Modal>
+        )}
+      </div>
     </>
   )
 }

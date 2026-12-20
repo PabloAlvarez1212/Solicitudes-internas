@@ -1,0 +1,72 @@
+.form {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    margin: 0 auto;
+    margin-bottom: 22px;
+    gap: 20px;
+    padding: 4px; 
+    font-size: 0.9rem;
+}
+
+.form .container1 {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form .input {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form .container2 .containerSelect .select,
+.form .input .descripcion {
+    border: 1px solid #7F8F9A;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+}
+
+.form .input .descripcion {
+    height: 80px;
+}
+
+/* Mismo foco que el componente Input: borde azul y halo suave */
+.form .container2 .containerSelect .select:focus,
+.form .container2 .containerSelect .select:focus-visible,
+.form .input .descripcion:focus,
+.form .input .descripcion:focus-visible {
+    outline: none;
+    border-color: var(--color-azul-marino);
+    box-shadow: 0 0 0 3px rgba(0, 85, 179, 0.25);
+}
+
+.form .container2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.form .container2 .containerSelect {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form .btns{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: end;
+    margin-top: 15px;
+}
+
+.form .btnCancelar{
+    background-color: white;
+    border: 1px solid black;
+    color: black;
+}
