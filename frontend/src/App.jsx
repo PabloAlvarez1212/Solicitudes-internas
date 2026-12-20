@@ -7,12 +7,14 @@ import { useState } from 'react'
 import Form from './components/layout/Form/Form'
 import Swal from 'sweetalert2'
 import { obtenerError } from './utils/errores'
+import Filters from './components/layout/Filters/Filters'
 
 function App() {
 
   const { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud } = useSolicitudes()
   const [modalAbierto, setModalAbierto] = useState(false)
   const [solicitudEditando, setSolicitudEditando] = useState(null)   // null = creando
+  const [estado, setEstado] = useState("")
 
   const abrirCrear = () => {
     setSolicitudEditando(null)
@@ -69,6 +71,7 @@ function App() {
           <h1>Solicitudes</h1>
           <p>Gestiona las solicitudes que llegan por mensajes y correos, y sigue el estado de cada solicitud.</p>
         </div>
+        <Filters estado={estado} cambiarEstado={setEstado}/>
         <Table solicitudes={solicitudes} editarSolicitud={abrirEditar} eliminarSolicitud={handleEliminar} />
         {modalAbierto && (
           <Modal cerrarModal={cerrarModal} title={solicitudEditando ? "Editar solicitud" : "Nueva solicitud"}>
