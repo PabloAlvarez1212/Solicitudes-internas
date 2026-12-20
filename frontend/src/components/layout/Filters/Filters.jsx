@@ -1,12 +1,12 @@
 import style from "./Filters.module.css"
 import { ESTADOS,CATEGORIAS } from "../../../constants/solicitudes"
 import Button from "../../ui/Button/Button"
+import Select from "../../ui/Select/Select"
 import { Search } from "lucide-react"
 
 export default function Filters({ filtros, setFiltros }) {
 
     const OpcionesEstado = [["", "Todo"], ...Object.entries(ESTADOS)]
-    const OpcionesCategoria = Object.entries(CATEGORIAS)
 
     const handleChange = (e) => {
         const { name, value } = e.currentTarget
@@ -35,12 +35,15 @@ export default function Filters({ filtros, setFiltros }) {
                     <input onChange={handleChange} value={filtros.nombre} name="nombre" placeholder="Busca por nombre del solicitante" />
                     <Search size={20} className={style.iconSearch} />
                 </div>
-                <select name="categoria" value={filtros.categoria} onChange={handleChange} className={style.select}>
-                    <option value="">Todas las categorias</option>
-                    {OpcionesCategoria.map(([valor,texto]) => (
-                        <option key={valor} value={valor}>{texto}</option>
-                    ))}
-                </select>
+                <Select
+                    name="categoria"
+                    value={filtros.categoria}
+                    onChange={handleChange}
+                    opciones={CATEGORIAS}
+                    placeholder="Todas las categorías"
+                    aria-label="Filtrar por categoría"
+                    className={style.select}
+                />
             </section>
         </div>
     )

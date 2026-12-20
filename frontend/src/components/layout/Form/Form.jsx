@@ -1,4 +1,5 @@
 import Input from "../../ui/Input/Input"
+import Select from "../../ui/Select/Select"
 import style from "./Form.module.css"
 import { ESTADOS, CATEGORIAS } from "../../../constants/solicitudes"
 import Button from "../../ui/Button/Button"
@@ -15,8 +16,8 @@ const dataVacia = {
 
 export default function Form({ guardarSolicitud, cerrarModal, solicitud_inicial }) {
 
-    const [data, setData] = useState
-        (solicitud_inicial ? {
+    const [data, setData] = useState(
+        solicitud_inicial ? {
             nombre_solicitante: solicitud_inicial.nombre_solicitante,
             descripcion_solicitud: solicitud_inicial.descripcion_solicitud,
             categoria: solicitud_inicial.categoria,
@@ -57,22 +58,24 @@ export default function Form({ guardarSolicitud, cerrarModal, solicitud_inicial 
             </div>
             <div className={style.container2}>
                 <div className={style.containerSelect}>
-                    <label name="categoria" id="categoria">Categoria</label>
-                    <select onChange={handleChange} value={data.categoria} name="categoria" className={style.select}>
-                        <option value="">Selecciona una categoria</option>
-                        {Object.entries(CATEGORIAS).map(([valor, texto]) => (
-                            <option key={valor} value={valor}>{texto}</option>
-                        ))}
-                    </select>
+                    <Select
+                        label="Categoría"
+                        name="categoria"
+                        value={data.categoria}
+                        onChange={handleChange}
+                        opciones={CATEGORIAS}
+                        placeholder="Selecciona una categoría"
+                    />
                 </div>
                 {solicitud_inicial && (
                     <div className={style.containerSelect}>
-                        <label name="categoria" id="categoria">Estado</label>
-                        <select onChange={handleChange} value={data.estado} name="estado" className={style.select}>
-                            {Object.entries(ESTADOS).map(([valor, texto]) => (
-                                <option key={valor} value={valor}>{texto}</option>
-                            ))}
-                        </select>
+                        <Select
+                            label="Estado"
+                            name="estado"
+                            value={data.estado}
+                            onChange={handleChange}
+                            opciones={ESTADOS}
+                        />
                     </div>
                 )}
             </div>
