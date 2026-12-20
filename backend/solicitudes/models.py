@@ -11,7 +11,7 @@ class Solicitud(models.Model):
     class Categoria(models.TextChoices):
         SOPORTE = "SOPORTE","Soporte"
         RRHH = "RRHH","RRHH"
-        ADMINISTRATIVA = 'ADMINISTRATIVA', 'Administrativa y contable'
+        ADMINISTRATIVA = 'ADMINISTRATIVA', 'Administrativa'
     
     nombre_solicitante =  models.CharField(max_length=60)
     descripcion_solicitud = models.TextField()
