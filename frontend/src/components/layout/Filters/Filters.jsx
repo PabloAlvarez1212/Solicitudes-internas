@@ -3,10 +3,15 @@ import { ESTADOS,CATEGORIAS } from "../../../constants/solicitudes"
 import Button from "../../ui/Button/Button"
 import { Search } from "lucide-react"
 
-export default function Filters({ estado, cambiarEstado }) {
+export default function Filters({ filtros, setFiltros }) {
 
     const OpcionesEstado = [["", "Todo"], ...Object.entries(ESTADOS)]
     const OpcionesCategoria = Object.entries(CATEGORIAS)
+
+    const handleChange = (e) => {
+        const { name, value } = e.currentTarget
+        setFiltros({ ...filtros, [name]: value })
+    }
 
     return (
         <div className={style.containerMain}>
@@ -15,9 +20,11 @@ export default function Filters({ estado, cambiarEstado }) {
                     {OpcionesEstado.map(([valor, texto]) => (
                         <li key={valor || "todo"}>
                             <Button
-                                onClick={() => cambiarEstado(valor)}
+                                onClick={handleChange}
+                                value={valor}
+                                name="estado"
                                 type="button"
-                                className={estado === valor ? style.activo : ""}
+                                className={filtros.estado === valor ? style.activo : ""}
                             >{texto}</Button>
                         </li>
                     ))}
@@ -25,11 +32,11 @@ export default function Filters({ estado, cambiarEstado }) {
             </section>
             <section className={style.busqueda}>
                 <div className={style.campoBusqueda}>
-                    <input placeholder="Busca por nombre del solicitante" />
+                    <input onChange={handleChange} value={filtros.nombre} name="nombre" placeholder="Busca por nombre del solicitante" />
                     <Search size={20} className={style.iconSearch} />
                 </div>
-                <select className={style.select}>
-                    <option value="">Seleccione una categoria</option>
+                <select name="categoria" value={filtros.categoria} onChange={handleChange} className={style.select}>
+                    <option value="">Todas las categorias</option>
                     {OpcionesCategoria.map(([valor,texto]) => (
                         <option key={valor} value={valor}>{texto}</option>
                     ))}

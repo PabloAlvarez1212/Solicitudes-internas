@@ -11,10 +11,15 @@ import Filters from './components/layout/Filters/Filters'
 
 function App() {
 
-  const { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud } = useSolicitudes()
+  const [filtros, setFiltros] = useState({
+    nombre: "",
+    estado: "",
+    categoria: "",
+  })
+
+  const { solicitudes, guardarSolicitud, actualizarSolicitud, eliminarSolicitud } = useSolicitudes(filtros)
   const [modalAbierto, setModalAbierto] = useState(false)
   const [solicitudEditando, setSolicitudEditando] = useState(null)   // null = creando
-  const [estado, setEstado] = useState("")
 
   const abrirCrear = () => {
     setSolicitudEditando(null)
@@ -31,8 +36,6 @@ function App() {
     setSolicitudEditando(null)
   }
 
-  // El mismo formulario sirve para crear y editar: aquí se decide qué servicio usar.
-  // Los errores se dejan pasar para que el formulario los muestre.
   const handleGuardar = async (data) => {
     if (solicitudEditando) {
       await actualizarSolicitud(solicitudEditando.id, data)
@@ -71,7 +74,7 @@ function App() {
           <h1>Solicitudes</h1>
           <p>Gestiona las solicitudes que llegan por mensajes y correos, y sigue el estado de cada solicitud.</p>
         </div>
-        <Filters estado={estado} cambiarEstado={setEstado}/>
+        <Filters filtros={filtros} setFiltros={setFiltros} />
         <Table solicitudes={solicitudes} editarSolicitud={abrirEditar} eliminarSolicitud={handleEliminar} />
         {modalAbierto && (
           <Modal cerrarModal={cerrarModal} title={solicitudEditando ? "Editar solicitud" : "Nueva solicitud"}>
