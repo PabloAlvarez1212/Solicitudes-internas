@@ -9,7 +9,7 @@ import { obtenerError } from "../../../utils/errores"
 const dataVacia = {
     nombre_solicitante: "",
     descripcion_solicitud: "",
-    categoria: "SOPORTE",
+    categoria: "",
     estado: "PENDIENTE",
 }
 
@@ -59,6 +59,7 @@ export default function Form({ guardarSolicitud, cerrarModal, solicitud_inicial 
                 <div className={style.containerSelect}>
                     <label name="categoria" id="categoria">Categoria</label>
                     <select onChange={handleChange} value={data.categoria} name="categoria" className={style.select}>
+                        <option value="">Selecciona una categoria</option>
                         {Object.entries(CATEGORIAS).map(([valor, texto]) => (
                             <option key={valor} value={valor}>{texto}</option>
                         ))}
